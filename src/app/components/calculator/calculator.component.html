@@ -1,0 +1,25 @@
+<mat-card class="calculator-card">
+  <mat-card-content>
+    <!-- Display -->
+    <div class="display">
+      <div class="display-text">{{ display }}</div>
+    </div>
+    
+    <!-- Button Grid -->
+    <div class="button-grid">
+      <ng-container *ngFor="let row of buttons; let i = index">
+        <div class="button-row" *ngFor="let button of row; let j = index">
+          <button 
+            *ngIf="button !== ''"
+            mat-raised-button 
+            [class]="getButtonClass(button)"
+            [class.zero-button]="button === '0'"
+            (click)="onButtonClick(button)">
+            {{ button }}
+          </button>
+          <div *ngIf="button === ''" class="empty-space"></div>
+        </div>
+      </ng-container>
+    </div>
+  </mat-card-content>
+</mat-card>
